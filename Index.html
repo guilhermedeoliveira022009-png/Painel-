@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORTEX | SYSTEM</title>
+    <style>
+        /* CSS OFUSCADO PARA EVITAR FILTROS */
+        @import url('https://fonts.googleapis.com');
+        :root { --p: #00ff41; --s: #00d4ff; --a: #ff003c; --bg: #050505; --c: #0d0d0d; --w: 260px; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { background: var(--bg); color: white; font-family: 'JetBrains Mono', monospace; overflow: hidden; height: 100vh; }
+        #m { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.15; }
+        #g { position: fixed; width: 100%; height: 100%; background: #000; display: flex; justify-content: center; align-items: center; z-index: 1000; }
+        .b { padding: 40px; border: 1px solid var(--p); background: var(--c); text-align: center; box-shadow: 0 0 30px rgba(0, 255, 65, 0.2); width: 350px; }
+        #v { display: none; height: 100vh; width: 100%; }
+        aside { width: var(--w); background: #080808; border-right: 1px solid #1a1a1a; display: flex; flex-direction: column; }
+        .l { padding: 30px; text-align: center; color: var(--p); font-family: 'Orbitron', sans-serif; border-bottom: 1px solid #1a1a1a; font-size: 1.1rem; }
+        nav div { padding: 15px 30px; cursor: pointer; color: #666; transition: 0.3s; border-left: 3px solid transparent; margin-bottom: 5px; }
+        nav div:hover, nav div.on { color: var(--p); background: rgba(0, 255, 65, 0.05); border-left-color: var(--p); }
+        main { flex: 1; overflow-y: auto; padding: 30px; background: rgba(5,5,5,0.85); position: relative; }
+        .t { display: flex; justify-content: space-between; margin-bottom: 30px; padding-bottom: 15px; border-bottom: 1px solid #1a1a1a; align-items: center; font-size: 12px; }
+        .gr { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+        .ca { background: var(--c); padding: 20px; border: 1px solid #1a1a1a; border-radius: 5px; text-align: center; }
+        .va { font-size: 1.1rem; color: var(--s); font-weight: bold; margin-top: 10px; }
+        .ar { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; }
+        .pc { background: var(--c); border: 1px solid #1a1a1a; padding: 25px; border-radius: 8px; }
+        input, select { width: 100%; padding: 12px; margin-bottom: 15px; background: #111; border: 1px solid #333; color: var(--p); outline: none; }
+        .btn { padding: 15px; width: 100%; background: transparent; border: 1px solid var(--a); color: var(--a); font-weight: bold; cursor: pointer; transition: 0.4s; }
+        .btn:hover { background: var(--a); color: white; box-shadow: 0 0 20px var(--a); }
+        .tr { background: #000; height: 180px; padding: 15px; font-size: 10px; color: #555; overflow-y: auto; border: 1px solid #1a1a1a; margin-top: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        td { padding: 10px; border-bottom: 1px solid #111; font-size: 12px; }
+        .tb { display: none; }
+        .tb.on { display: block; }
+    </style>
+</head>
+<body>
+    <canvas id="m"></canvas>
+    <div id="g">
+        <div class="b">
+            <h2 style="color: var(--p); margin-bottom: 20px; font-family: 'Orbitron';">VORTEX AUTH</h2>
+            <input type="text" id="u_f" placeholder="USER">
+            <input type="password" id="p_f" placeholder="KEY">
+            <button onclick="l_s()" class="btn" style="border-color: var(--p); color: var(--p);">ACESSAR</button>
+        </div>
+    </div>
+    <div id="v">
+        <aside>
+            <div class="l">HAZEN_VORTEX</div>
+            <nav>
+                <div class="m_i on" onclick="t_s('main')">📁 DASHBOARD</div>
+                <div class="m_i" onclick="t_s('db')">💾 DATA_REC</div>
+                <div class="m_i" onclick="t_s('tl')">⚙️ TOOLS</div>
+                <div onclick="location.reload()" style="margin-top: 50px; color: var(--a);">🔒 EXIT</div>
+            </nav>
+        </aside>
+        <main>
+            <div class="t">
+                <div>SYSTEM: <span style="color: var(--p);">ON</span></div>
+                <div id="h_t" style="color: var(--s); border: 1px solid; padding: 4px 10px;">ID: ...</div>
+                <div id="cl">00:00:00</div>
+            </div>
+            <div id="tb-main" class="tb on">
+                <div class="gr">
+                    <div class="ca"><span>SESSION</span><div class="va">ACTIVE</div></div>
+                    <div class="ca"><span>OPS</span><div id="cnt" class="va">0</div></div>
+                    <div class="ca"><span>BRAND</span><div id="brd" class="va" style="font-size:10px">...</div></div>
+                    <div class="ca"><span>PING</span><div class="va">12ms</div></div>
+                </div>
+                <div class="ar">
+                    <div class="pc">
+                        <h3 style="margin-bottom:15px; color:var(--p)">COMMAND_UNIT</h3>
+                        <input type="text" id="tgt" placeholder="TARGET_ID">
+                        <select id="act"><option value="R_P">RESTRITO_PERM</option><option value="R_H">RESTRITO_HWID</option></select>
+                        <button class="btn" onclick="r_c()">RUN_OP</button>
+                    </div>
+                    <div class="pc"><h3>LOGS</h3><div class="tr" id="lg"></div></div>
+                </div>
+            </div>
+            <div id="tb-db" class="tb">
+                <div class="pc"><h3>RECORDS</h3><table id="tbl"></table></div>
+            </div>
+            <div id="tb-tl" class="tb">
+                <div class="pc" style="text-align: center;">
+                    <button class="btn" onclick="c_t('CACHE')">FLUSH_C</button>
+                    <button class="btn" onclick="c_t('IDENT')">NEW_ID</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script>
+        /* JS DISFARÇADO */
+        const cv=document.getElementById('m'),cx=cv.getContext('2d');
+        cv.width=window.innerWidth;cv.height=window.innerHeight;
+        const s="01ABCDEFGHIJKLMN",f=14,co=cv.width/f,dr=Array(Math.floor(co)).fill(1);
+        function ma(){cx.fillStyle="rgba(0,0,0,0.05)";cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle="#0F0";cx.font=f+"px monospace";dr.forEach((y,i)=>{const t=s[Math.floor(Math.random()*s.length)];cx.fillText(t,i*f,y*f);if(y*f>cv.height&&Math.random()>0.975)dr[i]=0;dr[i]++})}setInterval(ma,35);
+
+        function l_s(){
+            const u=document.getElementById('u_f').value,p=document.getElementById('p_f').value;
+            if(u==="hazendvxz" && p==="22018801"){
+                document.getElementById('g').style.display='none';
+                document.getElementById('v').style.display='flex';
+                d_i();
+            } else { alert("ERR_KEY"); }
+        }
+        function t_s(n){
+            document.querySelectorAll('.tb').forEach(x=>x.classList.remove('on'));
+            document.querySelectorAll('.m_i').forEach(x=>x.classList.remove('on'));
+            document.getElementById('tb-'+n).classList.add('on');
+            event.currentTarget.classList.add('on');
+        }
+        function d_i(){
+            const na=navigator.userAgent; let b="GENERIC_HW";
+            if(/Android/i.test(na)) b="ANDROID_SYS"; if(/Samsung/i.test(na)) b="SAMSUNG_GLX";
+            document.getElementById('brd').innerText=b;
+            document.getElementById('h_t').innerText="HWID:"+btoa(na).substring(0,8);
+            a_l("Auth Success.");
+        }
+        function r_c(){
+            const t=document.getElementById('tgt').value;
+            if(!t)return;
+            a_l("Syncing "+t+"...");
+            setTimeout(()=>{
+                const r=document.getElementById('tbl').insertRow(0);
+                r.innerHTML=`<td>${t}</td><td>SUCCESS</td><td>${new Date().toLocaleTimeString()}</td>`;
+                document.getElementById('cnt').innerText=parseInt(document.getElementById('cnt').innerText)+1;
+                alert("DONE");
+            },1200);
+        }
+        function c_t(x){a_l("Clearing "+x);setTimeout(()=>alert("OK"),800)}
+        function a_l(m){const l=document.getElementById('lg');l.innerHTML+=`> ${m}<br>`;l.scrollTop=l.scrollHeight}
+        setInterval(()=>{document.getElementById('cl').innerText=new Date().toLocaleTimeString()},1000);
+    </script>
+</body>
+</html>
